@@ -1,207 +1,222 @@
-# EventSphere - Event Management Platform
+# EventSphere - Laravel Event Management Platform
 
-EventSphere is a comprehensive, responsive event management platform built with Bootstrap 5, designed to connect communities through meaningful events and experiences.
+A comprehensive event management platform built with Laravel and Bootstrap 5, designed to connect communities through meaningful events and experiences.
 
-## 🌟 Features
+## 🚀 Features
 
 ### Core Functionality
-- **Event Discovery**: Browse and search events with advanced filtering
-- **User Registration**: Role-based authentication (Student, Organizer, Admin)
-- **Event Management**: Create, manage, and track events
-- **Digital Certificates**: Generate and download participation certificates
-- **Media Gallery**: Upload and share event photos and videos
-- **Feedback System**: Rate and review events with star ratings
-- **QR Code Integration**: Check-in system for event attendance
-- **Real-time Notifications**: Stay updated with event announcements
+- **Event Discovery**: Browse upcoming, ongoing, and past events
+- **User Registration**: Role-based access (Student, Organizer, Admin)
+- **Event Management**: Create, edit, and manage events
+- **Registration System**: Register for events with approval workflow
+- **Certificate Generation**: Automatic certificate creation for completed events
+- **Media Gallery**: Upload and share event photos/videos
+- **Feedback System**: Rate and review events
+- **QR Check-in**: Digital attendance tracking
 
 ### User Roles
+- **Students**: Browse events, register, receive certificates, submit feedback
+- **Organizers**: Create events, manage registrations, track attendance
+- **Admins**: System oversight, user management, content moderation
 
-#### 👨‍🎓 Student Dashboard
-- View registered and upcoming events
-- Access event history and certificates
-- Submit feedback and ratings
-- Bookmark favorite events
-- QR code check-in functionality
+## 🛠️ Technology Stack
 
-#### 👨‍💼 Organizer Dashboard
-- Create and manage events
-- Handle registration approvals
-- Track attendance and analytics
-- Upload event media
-- Manage participant communications
-
-#### 👨‍💻 Admin Dashboard
-- System-wide analytics and reports
-- User management and role assignment
-- Event approval and moderation
-- Content moderation tools
-- System announcements
-
-## 🚀 Getting Started
-
-### Prerequisites
-- Modern web browser (Chrome, Firefox, Safari, Edge)
-- No server setup required - runs entirely in the browser
-
-### Installation
-1. Clone or download the project files
-2. Open `index.html` in your web browser
-3. Start exploring EventSphere!
-
-### Demo Accounts
-The platform includes demo accounts for testing:
-- **Student**: `student@demo.com` / `student123`
-- **Organizer**: `organizer@demo.com` / `organizer123`
-- **Admin**: `admin@demo.com` / `admin123`
+- **Backend**: Laravel 10
+- **Frontend**: Bootstrap 5, HTML5, CSS3, JavaScript
+- **Database**: MySQL (configurable)
+- **Icons**: Font Awesome 6
+- **Authentication**: Laravel Sanctum
 
 ## 📁 Project Structure
 
 ```
 eventsphere/
-├── index.html              # Home page
-├── events.html             # Events listing page
-├── event-detail.html       # Individual event details
-├── login.html              # Registration & login
-├── certificate.html        # Certificate page
-├── media.html              # Media gallery
-├── student-dashboard.html  # Student dashboard
-├── organizer-dashboard.html # Organizer dashboard
-├── admin-dashboard.html    # Admin dashboard
-├── feedback.html           # Feedback system
-├── about.html              # About us page
-├── contact.html            # Contact us page
-├── faq.html                # FAQ page
-├── styles.css              # Custom CSS styles
-├── script.js               # JavaScript functionality
-└── README.md               # Project documentation
+├── app/
+│   └── Http/Controllers/
+│       ├── HomeController.php
+│       ├── EventController.php
+│       ├── AuthController.php
+│       ├── DashboardController.php
+│       ├── MediaController.php
+│       ├── FeedbackController.php
+│       └── CertificateController.php
+├── resources/
+│   └── views/
+│       ├── layouts/
+│       │   └── app.blade.php
+│       ├── includes/
+│       │   ├── header.blade.php
+│       │   └── footer.blade.php
+│       ├── dashboards/
+│       │   ├── student.blade.php
+│       │   ├── organizer.blade.php
+│       │   └── admin.blade.php
+│       ├── events/
+│       │   ├── index.blade.php
+│       │   └── show.blade.php
+│       ├── home.blade.php
+│       ├── login.blade.php
+│       ├── media.blade.php
+│       ├── feedback.blade.php
+│       ├── certificate.blade.php
+│       ├── about.blade.php
+│       ├── contact.blade.php
+│       └── faq.blade.php
+├── public/
+│   ├── css/
+│   │   └── styles.css
+│   ├── js/
+│   │   └── script.js
+│   └── index.php
+├── routes/
+│   └── web.php
+├── composer.json
+└── README.md
 ```
 
-## 🎨 Design Features
+##  Installation & Setup
 
-### Responsive Design
-- Mobile-first approach
-- Bootstrap 5 framework
-- Custom CSS enhancements
-- Cross-browser compatibility
+### Prerequisites
+- PHP 8.1 or higher
+- Composer
+- MySQL/MariaDB
+- Web server (Apache/Nginx)
 
-### User Experience
-- Intuitive navigation
-- Interactive elements
-- Smooth animations
-- Accessibility features
-- Modern UI components
+### Installation Steps
 
-### Visual Elements
-- Font Awesome icons
-- Custom color scheme
-- Card-based layouts
-- Gradient backgrounds
-- Interactive buttons
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd eventsphere
+   ```
 
-## 🔧 Technical Implementation
+2. **Install dependencies**
+   ```bash
+   composer install
+   ```
 
-### Frontend Technologies
-- **HTML5**: Semantic markup
-- **CSS3**: Custom styling and animations
-- **Bootstrap 5**: Responsive framework
-- **JavaScript**: Interactive functionality
-- **Font Awesome**: Icon library
+3. **Environment setup**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
 
-### Key Features
-- **Form Validation**: Client-side validation
-- **Local Storage**: User session management
-- **Responsive Grid**: Flexible layouts
-- **Modal Dialogs**: Interactive popups
-- **Accordion Components**: Collapsible content
-- **Star Rating System**: Interactive feedback
-- **Search Functionality**: Real-time filtering
+4. **Database configuration**
+   - Update `.env` file with your database credentials
+   - Create the database
+   ```bash
+   php artisan migrate
+   ```
 
-## 📱 Pages Overview
+5. **Start the development server**
+   ```bash
+   php artisan serve
+   ```
+
+6. **Access the application**
+   - Open your browser and navigate to `http://localhost:8000`
+
+##  Demo Accounts
+
+For testing purposes, you can use these demo accounts:
+
+### Student Account
+- **Email**: student@demo.com
+- **Password**: password
+- **Features**: Browse events, register, view certificates, submit feedback
+
+### Organizer Account
+- **Email**: organizer@demo.com
+- **Password**: password
+- **Features**: Create events, manage registrations, track attendance
+
+### Admin Account
+- **Email**: admin@demo.com
+- **Password**: password
+- **Features**: System management, user oversight, content moderation
+
+## 📱 Pages & Features
 
 ### Public Pages
-- **Home**: Hero section, event highlights, announcements
+- **Home**: Hero section, upcoming events, announcements
 - **Events**: Event listing with filters and search
-- **Event Detail**: Complete event information and registration
-- **Media Gallery**: Photo and video gallery with filters
-- **Feedback**: Rating system and user reviews
-- **About**: Company information and team
-- **Contact**: Contact form and information
+- **Event Detail**: Full event information, registration
+- **Media Gallery**: Photo/video gallery with filters
+- **Feedback**: Rating system and feedback submission
+- **About Us**: Company information and team
+- **Contact Us**: Contact form and information
 - **FAQ**: Frequently asked questions
 
-### Authentication
-- **Login/Register**: Tabbed interface with form validation
-- **Demo Accounts**: Quick access for testing
+### Dashboard Pages
+- **Student Dashboard**: Registered events, certificates, notifications
+- **Organizer Dashboard**: Event management, registration approval
+- **Admin Dashboard**: Analytics, user management, content moderation
 
-### Dashboards
-- **Student**: Event management, certificates, feedback
-- **Organizer**: Event creation, participant management
-- **Admin**: System administration, analytics, moderation
+##  Design Features
 
-## 🎯 Key Functionalities
+- **Responsive Design**: Mobile-first approach with Bootstrap 5
+- **Modern UI**: Clean, professional interface
+- **Interactive Elements**: Hover effects, animations, modals
+- **Accessibility**: ARIA labels, keyboard navigation
+- **Cross-browser Compatibility**: Works on all modern browsers
 
-### Event Management
-- Create events with detailed information
-- Set capacity limits and registration requirements
-- Manage event schedules and venues
-- Handle registration approvals
-- Track attendance and participation
+##  Customization
 
-### Certificate System
-- Automatic certificate generation
-- Digital verification system
-- Download and sharing capabilities
-- Certificate history tracking
+### Adding New Event Types
+1. Update the category options in forms
+2. Add corresponding icons and colors
+3. Update filter options
 
-### Media Management
-- Upload photos and videos
-- Organize by event categories
-- Filter and search functionality
-- Download and sharing options
+### Styling Modifications
+- Edit `public/css/styles.css` for custom styles
+- Modify Bootstrap variables for theme changes
+- Update Blade templates for layout changes
 
-### Feedback System
-- 5-star rating system
-- Detailed comment sections
-- Category-specific ratings
-- Public review display
+### Adding New Features
+1. Create new controllers in `app/Http/Controllers/`
+2. Add routes in `routes/web.php`
+3. Create corresponding Blade views
+4. Update navigation and menus
 
-## 🔒 Security Features
+##  Database Schema (Planned)
 
-- Form validation and sanitization
-- Role-based access control
-- Secure session management
-- Input validation
-- XSS protection
+The application is designed to work with the following main entities:
+- Users (students, organizers, admins)
+- Events (with categories, dates, venues)
+- Registrations (user-event relationships)
+- Certificates (generated for completed events)
+- Media (photos/videos from events)
+- Feedback (ratings and comments)
 
-## 🌐 Browser Support
+##  Contributing
 
-- Chrome 90+
-- Firefox 88+
-- Safari 14+
-- Edge 90+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Test thoroughly
+5. Submit a pull request
 
-## 📈 Future Enhancements
+##  License
+
+This project is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+##  Support
+
+For support and questions:
+- Check the FAQ page
+- Contact us through the contact form
+- Submit feedback through the feedback system
+
+##  Future Enhancements
 
 - Real-time notifications
-- Payment integration
-- Advanced analytics
 - Mobile app development
-- API integration
-- Multi-language support
-- Advanced reporting
+- Advanced analytics dashboard
+- Integration with calendar systems
 - Social media integration
-
-## 🤝 Contributing
-
-This is a demonstration project showcasing modern web development practices. Feel free to use it as a reference or starting point for your own event management platform.
-
-## 📄 License
-
-This project is created for educational and demonstration purposes. Feel free to use and modify as needed.
-
-## 📞 Support
-
-For questions or support, please refer to the FAQ page or contact us through the contact form.
+- Multi-language support
+- Advanced reporting features
 
 ---
 
-**EventSphere** - Connecting communities through meaningful events and experiences. 🎉
+**EventSphere** - Connecting communities through meaningful events and experiences.
